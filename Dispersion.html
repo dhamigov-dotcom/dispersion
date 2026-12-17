@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispersion of Light – ICT Teaching Material</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .slide {
+            max-width: 1360px;
+            width: 100%;
+            background: #ffffff;
+            border: 8px solid #1a5276;
+            border-radius: 16px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: #f8fafc;
+            padding: 14px 22px 10px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 6px solid #0123456;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-box {
+            background: white;
+            border-radius: 40px;
+            padding: 6px 18px 6px 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #d0d7de;
+        }
+
+        .logo-box .cap {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .logo-box .govind-text {
+            font-weight: 700;
+            font-size: 18px;
+            color: #1a2a3a;
+            letter-spacing: 0.5px;
+        }
+
+        .color-dots {
+            display: flex;
+            gap: 4px;
+            margin-left: 2px;
+        }
+        .color-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-blue { background: #2a7de1; }
+        .dot-red { background: #d54040; }
+        .dot-orange { background: #e68a2e; }
+        .dot-green { background: #3b9e4c; }
+
+        .icon-row {
+            display: flex;
+            gap: 6px;
+            margin-left: 6px;
+            font-size: 18px;
+            color: #333;
+        }
+        .icon-row span {
+            background: #eef2f7;
+            padding: 0 6px;
+            border-radius: 12px;
+        }
+
+        .header-center {
+            text-align: center;
+            flex: 1 1 auto;
+        }
+        .header-center h1 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #1a6e3b;
+            letter-spacing: 1px;
+            font-family: 'Times New Roman', serif;
+            margin-bottom: -4px;
+        }
+        .header-center .sub {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0123456;
+            letter-spacing: 0.3px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .header-right {
+            text-align: right;
+            line-height: 1.3;
+        }
+        .header-right .name {
+            font-weight: 800;
+            font-size: 18px;
+            color: #111;
+        }
+        .header-right .tagline {
+            color: #b22234;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .body-container {
+            display: flex;
+            flex-wrap: wrap;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .sidebar {
+            width: 22%;
+            min-width: 200px;
+            background: #e8f0fe;
+            padding: 20px 12px 18px 16px;
+            border-right: 2px solid #c5d5e8;
+            display: flex;
+            flex-direction: column;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a5276;
+            border-bottom: 4px solid #1a5276;
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+            font-family: 'Times New Roman', serif;
+            letter-spacing: 0.3px;
+        }
+
+        .info-btn {
+            background: #1a6e3b;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 8px 0;
+            text-align: center;
+            border-radius: 30px;
+            margin: 6px 0 18px 0;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 0 #0d4625;
+            cursor: pointer;
+            transition: 0.1s;
+            flex-shrink: 0;
+        }
+        .info-btn:hover {
+            background: #1e7d45;
+        }
+        .info-btn:active { transform: scale(0.96); }
+
+        .sidebar .q-head {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a2a3a;
+            border-bottom: 4px solid #1a2a3a;
+            padding-bottom: 4px;
+            margin-top: 8px;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px 6px;
+            margin-bottom: 16px;
+            flex-shrink: 0;
+        }
+        .num-btn {
+            background: #1a5276;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 0 #0d3a56;
+            cursor: pointer;
+            transition: 0.1s;
+            margin: 0 auto;
+            border: none;
+        }
+        .num-btn:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+        .num-btn:active { transform: scale(0.92); }
+        .num-btn.active-q {
+            background: #e67e22;
+            box-shadow: 0 4px 0 #b85c0e;
+        }
+
+        .sim-btn {
+            background: #1a5276;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 12px 8px;
+            text-align: center;
+            border-radius: 40px;
+            letter-spacing: 0.7px;
+            margin: 10px 0 18px 0;
+            box-shadow: 0 4px 0 #0d3a56;
+            cursor: pointer;
+            transition: 0.1s;
+            border: none;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        .sim-btn:hover {
+            background: #2980b9;
+        }
+        .sim-btn:active { transform: scale(0.96); }
+
+        .terminology-box {
+            border: 2px solid #2980b9;
+            border-radius: 20px;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #1a5276;
+            background: white;
+            margin-top: 10px;
+            box-shadow: inset 0 0 0 1px #d0dcee;
+            cursor: pointer;
+            transition: 0.1s;
+            flex-shrink: 0;
+        }
+        .terminology-box:hover {
+            background: #e8f0fe;
+        }
+        .terminology-box:active { transform: scale(0.96); }
+
+        /* Question Display in Sidebar */
+        .sidebar-question-display {
+            background: white;
+            border-radius: 12px;
+            padding: 14px 14px 12px 14px;
+            margin-top: 12px;
+            border: 2px solid #2980b9;
+            box-shadow: inset 0 0 0 1px #d0dcee;
+            flex-shrink: 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .sidebar-question-display .sq-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: #1a5276;
+            margin-bottom: 6px;
+            border-bottom: 2px solid #c5d5e8;
+            padding-bottom: 4px;
+        }
+        .sidebar-question-display .sq-question {
+            font-weight: 600;
+            font-size: 13px;
+            color: #1f2a3a;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+        .sidebar-question-display .sq-answer {
+            display: none;
+            font-size: 12px;
+            color: #1f2a3a;
+            background: #e8f0fe;
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-top: 6px;
+            line-height: 1.6;
+            border-left: 3px solid #1a5276;
+        }
+        .sidebar-question-display .sq-answer.show {
+            display: block;
+        }
+        .sidebar-question-display .sq-show-btn {
+            background: #1a5276;
+            color: white;
+            border: none;
+            padding: 4px 16px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 4px;
+        }
+        .sidebar-question-display .sq-show-btn:hover {
+            background: #2980b9;
+        }
+        .sidebar-question-display .sq-show-btn:active {
+            transform: scale(0.95);
+        }
+        .sidebar-question-display .sq-number {
+            font-weight: 700;
+            color: #1a5276;
+            font-size: 12px;
+            background: #d0dcee;
+            padding: 0 10px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+        .sidebar-question-display .sq-empty {
+            color: #94a3b8;
+            font-size: 13px;
+            font-style: italic;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .content-wrapper {
+            width: 78%;
+            background: #ffffff;
+            padding: 20px 28px 24px 24px;
+            position: relative;
+        }
+
+        .content-head {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a5276;
+            border-bottom: 5px solid #1a5276;
+            padding-bottom: 6px;
+            margin-bottom: 18px;
+            font-family: 'Times New Roman', serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* Annotation Canvas */
+        #annotationCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+            border-radius: 0 0 12px 12px;
+        }
+        #annotationCanvas.active {
+            pointer-events: auto;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="30" viewBox="0 0 24 30"><circle cx="12" cy="12" r="10" fill="none" stroke="%23ff0000" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="%23ff0000"/></svg>') 12 12, crosshair;
+        }
+
+        /* Annotation Toolbar */
+        .annotation-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #e8f0fe;
+            border-radius: 40px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            border: 1px solid #c5d5e8;
+            position: sticky;
+            top: 0;
+            z-index: 25;
+        }
+        .annotation-toolbar .label {
+            font-weight: 600;
+            font-size: 13px;
+            color: #1a5276;
+            margin-right: 4px;
+        }
+        .annotation-toolbar button {
+            padding: 4px 14px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.15s;
+            background: white;
+            color: #1a2a3a;
+            border: 1px solid #c5d5e8;
+        }
+        .annotation-toolbar button:hover {
+            background: #d0dcee;
+        }
+        .annotation-toolbar button.active-tool {
+            background: #1a5276;
+            color: white;
+            border-color: #1a5276;
+        }
+        .annotation-toolbar .color-options {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+        .annotation-toolbar .color-options button {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            padding: 0;
+            border: 2px solid transparent;
+        }
+        .annotation-toolbar .color-options button.active-color {
+            border-color: #1a5276;
+            box-shadow: 0 0 0 2px white, 0 0 0 4px #1a5276;
+        }
+        .annotation-toolbar .color-options button:hover {
+            transform: scale(1.1);
+        }
+
+        .fact-item {
+            margin-bottom: 16px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+        .fact-item .num {
+            font-weight: 700;
+            color: #1a5276;
+            font-size: 18px;
+        }
+        .fact-item .nepali {
+            font-weight: 600;
+            color: #1f2a3a;
+            font-size: 17px;
+        }
+        .fact-item .eng {
+            font-weight: 400;
+            color: #1f2a3a;
+            font-size: 16px;
+            margin-left: 4px;
+        }
+        .fact-item .example {
+            display: block;
+            font-weight: 500;
+            color: #a52a2a;
+            background: #f3efe8;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-top: 3px;
+            font-size: 15px;
+            border-left: 4px solid #b22234;
+        }
+
+        /* Dispersion Diagram */
+        .dispersion-diagram {
+            margin-top: 24px;
+            background: #f5faff;
+            border-radius: 24px;
+            padding: 20px;
+            border: 2px solid #2980b9;
+            box-shadow: inset 0 0 0 1px #c0d0e0;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .dispersion-diagram .diagram-title {
+            font-weight: 700;
+            color: #1a3a5a;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        #dispersionCanvas {
+            display: block;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            height: auto;
+            background: #f5faff;
+            border-radius: 16px;
+            cursor: grab;
+        }
+        #dispersionCanvas:active {
+            cursor: grabbing;
+        }
+
+        .drag-hint {
+            font-size: 13px;
+            color: #1a5276;
+            margin-top: 8px;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar { width: 100%; border-right: none; border-bottom: 2px solid #c5d5e8; max-height: none; }
+            .content-wrapper { width: 100%; }
+            .header-center h1 { font-size: 24px; }
+            .sidebar-question-display { max-height: none; }
+        }
+        @media (max-width: 600px) {
+            .header { flex-direction: column; align-items: stretch; gap: 6px; }
+            .header-right { text-align: left; }
+            .num-grid { grid-template-columns: repeat(6, 1fr); }
+            .annotation-toolbar { gap: 4px; }
+            .annotation-toolbar button { font-size: 11px; padding: 3px 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="slide">
+
+    <div class="header">
+        <div class="header-left">
+            <div class="logo-box">
+                <span class="cap">🎓</span>
+                <span class="Govind-text">GOVIND</span>
+                <div class="color-dots">
+                    <span class="dot-blue"></span>
+                    <span class="dot-red"></span>
+                    <span class="dot-orange"></span>
+                    <span class="dot-green"></span>
+                </div>
+                <div class="icon-row">
+                    <span>✏️</span>
+                    <span>🗑️</span>
+                    <span>🗑️</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-center">
+            <h1>STEAM MIND LEARNING HUB</h1>
+            <div class="sub">ICT based teaching materials</div>
+        </div>
+        <div class="header-right">
+            <div class="name">By: Govind Bahadur Dhami</div>
+            <div class="tagline">Visualize, Realize and Learn...</div>
+	    <div class="tagline">Website: www.govindbdhami.com.np</div>
+            <div class="tagline">Youtube: @steammind2082</div>
+        </div>
+    </div>
+
+    <div class="body-container">
+        <div class="sidebar">
+            <h2>Dispersion of Light</h2>
+            <div class="info-btn" id="briefInfoBtn">Brief Information</div>
+            <div class="q-head">Questions</div>
+            <div class="num-grid" id="questionGrid">
+                <button class="num-btn" data-q="1">1</button>
+                <button class="num-btn" data-q="2">2</button>
+                <button class="num-btn" data-q="3">3</button>
+                <button class="num-btn" data-q="4">4</button>
+                <button class="num-btn" data-q="5">5</button>
+                <button class="num-btn" data-q="6">6</button>
+                <button class="num-btn" data-q="7">7</button>
+                <button class="num-btn" data-q="8">8</button>
+                <button class="num-btn" data-q="9">9</button>
+                <button class="num-btn" data-q="10">10</button>
+                <button class="num-btn" data-q="11">11</button>
+                <button class="num-btn" data-q="12">12</button>
+                <button class="num-btn" data-q="13">13</button>
+                <button class="num-btn" data-q="14">14</button>
+                <button class="num-btn" data-q="15">15</button>
+            </div>
+
+            <!-- Question Display in Sidebar -->
+            <div class="sidebar-question-display" id="sidebarQuestionDisplay">
+                <div class="sq-title">📝 Question & Answer</div>
+                <div class="sq-empty" id="sqEmpty">Click a question number above</div>
+                <div id="sqContent" style="display: none;">
+                    <div class="sq-number" id="sqNumber">Question 1</div>
+                    <div class="sq-question" id="sqQuestion">Question text here</div>
+                    <button class="sq-show-btn" id="sqShowBtn">📖 Show Answer</button>
+                    <div class="sq-answer" id="sqAnswer">Answer text here</div>
+                </div>
+            </div>
+
+            <button class="sim-btn" id="simulationBtn">🔬 SIMULATION</button>
+            <div class="terminology-box" id="terminologyBtn">📖 Terminologies</div>
+        </div>
+
+        <div class="content-wrapper" id="contentWrapper">
+            <!-- Annotation Toolbar -->
+            <div class="annotation-toolbar">
+                <span class="label">✏️ Annotate:</span>
+                <button id="penTool" class="active-tool">✒️ Pen</button>
+                <button id="highlighterTool">🖍️ Highlighter</button>
+                <button id="eraserTool">🧹 Eraser</button>
+                <div class="color-options">
+                    <button class="active-color" style="background:#e74c3c;" data-color="#e74c3c"></button>
+                    <button style="background:#2ecc71;" data-color="#2ecc71"></button>
+                    <button style="background:#3498db;" data-color="#3498db"></button>
+                    <button style="background:#f39c12;" data-color="#f39c12"></button>
+                    <button style="background:#9b59b6;" data-color="#9b59b6"></button>
+                    <button style="background:#1a1a1a;" data-color="#1a1a1a"></button>
+                </div>
+                <button id="clearAnnotationBtn" style="background:#e74c3c; color:white; border-color:#e74c3c;">🗑️ Clear All</button>
+                <button id="toggleAnnotationBtn" style="background:#2980b9; color:white; border-color:#2980b9;">🔒 Lock</button>
+            </div>
+
+            <div class="content-head">सम्झनुपर्ने कुराहरु [ Facts to remember ]</div>
+
+            <div class="fact-item">
+                <span class="num">1)</span> <span class="nepali">प्रकाशको विच्छेदन</span> <span class="eng">(Dispersion of Light)</span><br>
+                <span class="nepali">सूर्यको प्रकाश प्रिज्मबाट आवर्तित भई सात रङ्गहरूमा विभाजन हुनुलाई प्रकाशको विच्छेदन भनिन्छ।</span><br>
+                <span class="eng">The splitting of white light into seven colours on passing through a prism is called dispersion of light.</span>
+                <span class="example">Example: White light → Prism → VIBGYOR</span>
+            </div>
+
+            <div class="fact-item">
+                <span class="num">2)</span> <span class="nepali">प्रिज्म</span> <span class="eng">(Prism)</span><br>
+                <span class="nepali">प्रिज्म एउटा पारदर्शी काँचबाट बनेकव वस्तु हो जसले सेतो प्रकाशको किरणलाई आवर्तन गरी ७ रङ्गयुक्त वर्णक्रम उत्पन्न गर्छ।</span><br>
+                <span class="eng">A prism is a transparent optical element that refracts light and produces a spectrum.</span>
+            </div>
+
+            <div class="fact-item">
+                <span class="num">3)</span> <span class="nepali">वर्णक्रम</span> <span class="eng">(Spectrum)</span><br>
+                <span class="nepali">सात रङहरूको ब्याण्डलाई वर्णक्रम भनिन्छ।</span><br>
+                <span class="eng">The band of seven colours is called spectrum.</span>
+            </div>
+
+            <div class="fact-item">
+                <span class="num">4)</span> <span class="nepali">प्राथमिक रङ र मिश्रित रङ</span> <span class="eng">(Primary & secondary colours)</span><br>
+                <span class="nepali">प्राथमिक रङहरू: रातो, हरियो, नीलो (RGB)। मिश्रित रङ तिनको संयोजनबाट बन्छन्।</span><br>
+                <span class="eng">Primary colours: Red, Green, Blue (RGB). Secondary colours are formed by mixing primaries.</span>
+            </div>
+
+            <div class="fact-item">
+                <span class="num">5)</span> <span class="nepali">विच्छेदनको कारण</span> <span class="eng">(Cause of dispersion)</span><br>
+                <span class="nepali">माध्यममा प्रकाशका विभिन्न रङयुक्त किरणहरूको गति फरक फरक हुन्छ वा फरक रङका तरङ्गहरूको तरङ्ग लम्काइ फरक फरक हुन्छ, जसले गर्दा प्रकाश विच्छेदन हुन्छ।</span><br>
+                <span class="eng">Different wavelengths bend at different angles while passing through a prism, causing dispersion.</span>
+            </div>
+
+            <div class="fact-item">
+                <span class="num">6)</span> <span class="nepali">इन्द्रेणी</span> <span class="eng">(Rainbow formation)</span><br>
+                <span class="nepali">वर्षाको पानीका थोपाहरूमा प्रकाशको किरण पर्दा विच्छेदन र आवर्तनले गर्दा इन्द्रेणी बन्छ।</span><br>
+                <span class="eng">Rainbow is formed due to dispersion and refraction of light in water droplets.</span>
+            </div>
+
+            <div class="fact-item">
+                <span class="num">7)</span> <span class="nepali">रङहरूको क्रम (VIBGYOR)</span> <span class="eng">(Order of colours)</span><br>
+                <span class="nepali">प्रिज्मबाट निस्केको वर्णक्रममा रङहरूको क्रम: बैंजनी, नीर, नीलो, हरियो, पहेंलो, सुन्तला, रातो।</span><br>
+                <span class="eng">Order of colours in spectrum: Violet, Indigo, Blue, Green, Yellow, Orange, Red (VIBGYOR).</span>
+                <span class="example">Example: VIBGYOR – from smallest to largest wavelength.</span>
+            </div>
+
+            <div class="fact-item">
+                <span class="num">8)</span> <span class="nepali">पुनःसंयोजन</span> <span class="eng">(Recombination)</span><br>
+                <span class="nepali">पहिलो प्रिज्मबाट विच्छेदन भएका किरणहरूलाई दोस्रो उल्टो प्रिज्मबाट पठाउँदा उक्त किरणहरूलाई पुनः संयोजन गरी सेतो प्रकाश बनाउँछ। यसलाई पुनः संयोजन भनिन्छ ।</span><br>
+                <span class="eng">A second prism can recombine the dispersed colours into white light.</span>
+            </div>
+
+            <!-- Annotation Canvas Overlay -->
+            <canvas id="annotationCanvas"></canvas>
+
+            <!-- Dispersion Diagram with Drag -->
+            <div class="dispersion-diagram">
+                <div class="diagram-title">🔬 Dispersion of White Light through a Prism</div>
+                <canvas id="dispersionCanvas" width="700" height="340"></canvas>
+                <div class="drag-hint">↕ Drag the spectrum up/down along the prism face • ↔ Drag left/right to move closer/farther</div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ----- ANNOTATION SYSTEM -----
+        const wrapper = document.getElementById('contentWrapper');
+        const annotCanvas = document.getElementById('annotationCanvas');
+        const ctx = annotCanvas.getContext('2d');
+
+        let isDrawing = false;
+        let lastX = 0, lastY = 0;
+        let currentTool = 'pen';
+        let currentColor = '#e74c3c';
+        let penSize = 3;
+        let highlighterSize = 20;
+        let eraserSize = 30;
+        let isLocked = false;
+
+        function resizeAnnotationCanvas() {
+            const rect = wrapper.getBoundingClientRect();
+            annotCanvas.width = wrapper.scrollWidth;
+            annotCanvas.height = wrapper.scrollHeight;
+            annotCanvas.style.width = wrapper.scrollWidth + 'px';
+            annotCanvas.style.height = wrapper.scrollHeight + 'px';
+            redrawStrokes();
+        }
+
+        let strokes = [];
+        let currentStroke = null;
+
+        function redrawStrokes() {
+            ctx.clearRect(0, 0, annotCanvas.width, annotCanvas.height);
+            ctx.globalCompositeOperation = 'source-over';
+            strokes.forEach(stroke => {
+                if (stroke.points.length < 2) return;
+                ctx.beginPath();
+                ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+                for (let i = 1; i < stroke.points.length; i++) {
+                    ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+                }
+                if (stroke.tool === 'eraser') {
+                    return;
+                } else if (stroke.tool === 'highlighter') {
+                    ctx.strokeStyle = stroke.color + '80';
+                    ctx.lineWidth = highlighterSize;
+                } else {
+                    ctx.strokeStyle = stroke.color;
+                    ctx.lineWidth = penSize;
+                }
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+            });
+        }
+
+        function eraseWithPath(points) {
+            if (points.length < 2) return;
+            
+            const strokesToRemove = [];
+            strokes.forEach((stroke, index) => {
+                if (stroke.tool === 'eraser') return;
+                if (stroke.points.length < 2) return;
+                
+                let shouldRemove = false;
+                for (let i = 0; i < stroke.points.length - 1; i++) {
+                    const p1 = stroke.points[i];
+                    const p2 = stroke.points[i+1];
+                    
+                    for (let j = 0; j < points.length - 1; j++) {
+                        const e1 = points[j];
+                        const e2 = points[j+1];
+                        const dist = distanceSegmentToSegment(p1.x, p1.y, p2.x, p2.y, e1.x, e1.y, e2.x, e2.y);
+                        if (dist < eraserSize) {
+                            shouldRemove = true;
+                            break;
+                        }
+                    }
+                    if (shouldRemove) break;
+                }
+                
+                if (!shouldRemove) {
+                    for (let i = 0; i < stroke.points.length; i++) {
+                        const sp = stroke.points[i];
+                        for (let j = 0; j < points.length; j++) {
+                            const ep = points[j];
+                            const dx = sp.x - ep.x;
+                            const dy = sp.y - ep.y;
+                            if (dx*dx + dy*dy < eraserSize * eraserSize) {
+                                shouldRemove = true;
+                                break;
+                            }
+                        }
+                        if (shouldRemove) break;
+                    }
+                }
+                
+                if (shouldRemove) {
+                    strokesToRemove.push(index);
+                }
+            });
+            
+            strokesToRemove.sort((a, b) => b - a);
+            strokesToRemove.forEach(idx => {
+                strokes.splice(idx, 1);
+            });
+            
+            redrawStrokes();
+        }
+
+        function distanceSegmentToSegment(x1, y1, x2, y2, x3, y3, x4, y4) {
+            const denom = (x4 - x3) * (y2 - y1) - (x2 - x1) * (y4 - y3);
+            if (denom !== 0) {
+                const ua = ((x4 - x3) * (y1 - y3) - (y4 - y3) * (x1 - x3)) / denom;
+                const ub = ((x2 - x1) * (y1 - y3) - (y2 - y1) * (x1 - x3)) / denom;
+                if (ua >= 0 && ua <= 1 && ub >= 0 && ub <= 1) {
+                    return 0;
+                }
+            }
+            const d1 = distancePointToSegment(x1, y1, x3, y3, x4, y4);
+            const d2 = distancePointToSegment(x2, y2, x3, y3, x4, y4);
+            const d3 = distancePointToSegment(x3, y3, x1, y1, x2, y2);
+            const d4 = distancePointToSegment(x4, y4, x1, y1, x2, y2);
+            return Math.min(d1, d2, d3, d4);
+        }
+
+        function distancePointToSegment(px, py, x1, y1, x2, y2) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const lenSq = dx*dx + dy*dy;
+            if (lenSq === 0) {
+                return Math.sqrt((px - x1)*(px - x1) + (py - y1)*(py - y1));
+            }
+            let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+            t = Math.max(0, Math.min(1, t));
+            const nearX = x1 + t * dx;
+            const nearY = y1 + t * dy;
+            return Math.sqrt((px - nearX)*(px - nearX) + (py - nearY)*(py - nearY));
+        }
+
+        function getCanvasCoords(e) {
+            const rect = wrapper.getBoundingClientRect();
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            return {
+                x: clientX - rect.left + wrapper.scrollLeft,
+                y: clientY - rect.top + wrapper.scrollTop
+            };
+        }
+
+        function startDrawing(e) {
+            if (isLocked) return;
+            e.preventDefault();
+            isDrawing = true;
+            const pos = getCanvasCoords(e);
+            lastX = pos.x;
+            lastY = pos.y;
+            currentStroke = {
+                tool: currentTool,
+                color: currentColor,
+                points: [{ x: pos.x, y: pos.y }]
+            };
+        }
+
+        function draw(e) {
+            if (!isDrawing || isLocked) return;
+            e.preventDefault();
+            const pos = getCanvasCoords(e);
+            const x = pos.x, y = pos.y;
+            currentStroke.points.push({ x, y });
+
+            if (currentTool === 'eraser') {
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = 'rgba(255, 0, 0, 0.3)';
+                ctx.lineWidth = eraserSize;
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+                ctx.globalCompositeOperation = 'source-over';
+            } else if (currentTool === 'highlighter') {
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = currentColor + '80';
+                ctx.lineWidth = highlighterSize;
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+            } else {
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = currentColor;
+                ctx.lineWidth = penSize;
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+            }
+
+            lastX = x;
+            lastY = y;
+            ctx.globalCompositeOperation = 'source-over';
+        }
+
+        function stopDrawing(e) {
+            if (isDrawing && currentStroke) {
+                if (currentStroke.points.length > 1) {
+                    if (currentTool === 'eraser') {
+                        eraseWithPath(currentStroke.points);
+                    } else {
+                        strokes.push(currentStroke);
+                        redrawStrokes();
+                    }
+                }
+                currentStroke = null;
+                isDrawing = false;
+            }
+            ctx.globalCompositeOperation = 'source-over';
+        }
+
+        annotCanvas.addEventListener('mousedown', startDrawing);
+        annotCanvas.addEventListener('mousemove', draw);
+        annotCanvas.addEventListener('mouseup', stopDrawing);
+        annotCanvas.addEventListener('mouseleave', stopDrawing);
+        annotCanvas.addEventListener('touchstart', startDrawing, { passive: false });
+        annotCanvas.addEventListener('touchmove', draw, { passive: false });
+        annotCanvas.addEventListener('touchend', stopDrawing);
+        annotCanvas.addEventListener('touchcancel', stopDrawing);
+
+        document.getElementById('penTool').addEventListener('click', function() {
+            currentTool = 'pen';
+            document.querySelectorAll('.annotation-toolbar .active-tool').forEach(b => b.classList.remove('active-tool'));
+            this.classList.add('active-tool');
+            annotCanvas.style.cursor = 'crosshair';
+        });
+
+        document.getElementById('highlighterTool').addEventListener('click', function() {
+            currentTool = 'highlighter';
+            document.querySelectorAll('.annotation-toolbar .active-tool').forEach(b => b.classList.remove('active-tool'));
+            this.classList.add('active-tool');
+            annotCanvas.style.cursor = 'crosshair';
+        });
+
+        document.getElementById('eraserTool').addEventListener('click', function() {
+            currentTool = 'eraser';
+            document.querySelectorAll('.annotation-toolbar .active-tool').forEach(b => b.classList.remove('active-tool'));
+            this.classList.add('active-tool');
+            annotCanvas.style.cursor = 'not-allowed';
+        });
+
+        document.querySelectorAll('.color-options button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentColor = this.dataset.color;
+                document.querySelectorAll('.color-options button').forEach(b => b.classList.remove('active-color'));
+                this.classList.add('active-color');
+            });
+        });
+
+        document.getElementById('clearAnnotationBtn').addEventListener('click', function() {
+            if (confirm('Clear all annotations?')) {
+                strokes = [];
+                ctx.clearRect(0, 0, annotCanvas.width, annotCanvas.height);
+                ctx.globalCompositeOperation = 'source-over';
+            }
+        });
+
+        document.getElementById('toggleAnnotationBtn').addEventListener('click', function() {
+            isLocked = !isLocked;
+            this.textContent = isLocked ? '🔓 Unlock' : '🔒 Lock';
+            this.style.background = isLocked ? '#e67e22' : '#2980b9';
+            annotCanvas.classList.toggle('active', !isLocked);
+            if (isLocked) {
+                annotCanvas.style.cursor = 'default';
+            } else {
+                annotCanvas.style.cursor = 'crosshair';
+            }
+        });
+
+        annotCanvas.classList.add('active');
+
+        const resizeObserver = new ResizeObserver(() => {
+            resizeAnnotationCanvas();
+        });
+        resizeObserver.observe(wrapper);
+
+        setTimeout(resizeAnnotationCanvas, 200);
+        window.addEventListener('resize', resizeAnnotationCanvas);
+
+        // ----- FULLY DRAGGABLE DISPERSION DIAGRAM -----
+        const dCanvas = document.getElementById('dispersionCanvas');
+        const dCtx = dCanvas.getContext('2d');
+
+        let isDragging = false;
+        let dragStartX = 0, dragStartY = 0;
+        let originOffsetX = 0;
+        let originOffsetY = 0;
+        let spectrumSpread = 0;
+
+        const minOffsetX = -30, maxOffsetX = 80;
+        const minOffsetY = -50, maxOffsetY = 50;
+        const minSpread = -60, maxSpread = 120;
+        const baseExitX = 420;
+        const baseExitY = 155;
+
+        function drawDispersionDiagram() {
+            const w = dCanvas.width, h = dCanvas.height;
+            dCtx.clearRect(0, 0, w, h);
+
+            const grad = dCtx.createLinearGradient(0, 0, w, 0);
+            grad.addColorStop(0, '#eef6fd');
+            grad.addColorStop(1, '#dae8f5');
+            dCtx.fillStyle = grad;
+            dCtx.fillRect(0, 0, w, h);
+
+            const prismLeft = 220, prismRight = 440, prismTop = 50, prismBase = 260;
+            dCtx.beginPath();
+            dCtx.moveTo(330, prismTop);
+            dCtx.lineTo(prismLeft, prismBase);
+            dCtx.lineTo(prismRight, prismBase);
+            dCtx.closePath();
+            dCtx.fillStyle = 'rgba(200, 220, 240, 0.5)';
+            dCtx.fill();
+            dCtx.strokeStyle = '#1a5276';
+            dCtx.lineWidth = 2.5;
+            dCtx.stroke();
+
+            dCtx.fillStyle = '#1a3a5a';
+            dCtx.font = 'bold 16px sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.fillText('Prism', 330, 180);
+
+            const startX = 50, startY = 145 + originOffsetY * 0.3;
+            const entryX = 260, entryY = 145 + originOffsetY * 0.3;
+            dCtx.beginPath();
+            dCtx.moveTo(startX, startY);
+            dCtx.lineTo(entryX, entryY);
+            dCtx.strokeStyle = '#ffffff';
+            dCtx.lineWidth = 4;
+            dCtx.shadowColor = '#ffffff';
+            dCtx.shadowBlur = 15;
+            dCtx.stroke();
+            dCtx.shadowBlur = 0;
+
+            dCtx.fillStyle = '#1f2a3a';
+            dCtx.font = 'bold 14px sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.fillText('White Light', 120, 125 + originOffsetY * 0.3);
+
+            dCtx.beginPath();
+            dCtx.moveTo(170, 142 + originOffsetY * 0.3);
+            dCtx.lineTo(160, 136 + originOffsetY * 0.3);
+            dCtx.lineTo(160, 148 + originOffsetY * 0.3);
+            dCtx.closePath();
+            dCtx.fillStyle = '#ffffff';
+            dCtx.fill();
+
+            const exitX = baseExitX + originOffsetX;
+            const exitY = baseExitY + originOffsetY;
+
+            const spectrumColors = [
+                { name: 'Red', color: '#FF0000', yOffset: -70 },
+                { name: 'Orange', color: '#FF7F00', yOffset: -48 },
+                { name: 'Yellow', color: '#FFFF00', yOffset: -28 },
+                { name: 'Green', color: '#008000', yOffset: -8 },
+                { name: 'Blue', color: '#0000FF', yOffset: 12 },
+                { name: 'Indigo', color: '#4B0082', yOffset: 32 },
+                { name: 'Violet', color: '#8B00FF', yOffset: 52 }
+            ];
+
+            spectrumColors.forEach((c, i) => {
+                const spreadFactor = 1 + spectrumSpread * 0.003;
+                const angleSpread = (i - 3) * 4.5 * spreadFactor;
+                const angleRad = angleSpread * Math.PI / 180;
+                
+                const rayLength = 180 + spectrumSpread * 0.4;
+                const endX = exitX + rayLength * Math.cos(angleRad * 0.5);
+                const endY = exitY + c.yOffset * spreadFactor + (i * 1.5 * spreadFactor);
+
+                dCtx.beginPath();
+                dCtx.moveTo(exitX, exitY);
+                dCtx.lineTo(endX, endY);
+                dCtx.strokeStyle = c.color;
+                dCtx.lineWidth = 3;
+                dCtx.shadowColor = c.color;
+                dCtx.shadowBlur = 8;
+                dCtx.stroke();
+                dCtx.shadowBlur = 0;
+
+                const labelX = endX + 10 + spectrumSpread * 0.1;
+                dCtx.fillStyle = '#1a2a3a';
+                dCtx.font = '12px sans-serif';
+                dCtx.textAlign = 'left';
+                dCtx.fillText(c.name, labelX, endY + 4);
+
+                dCtx.beginPath();
+                dCtx.arc(endX, endY, 3, 0, 2 * Math.PI);
+                dCtx.fillStyle = c.color;
+                dCtx.fill();
+            });
+
+            const gradient = dCtx.createRadialGradient(exitX, exitY, 2, exitX, exitY, 18);
+            gradient.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+            gradient.addColorStop(0.4, 'rgba(200, 220, 255, 0.6)');
+            gradient.addColorStop(1, 'rgba(200, 220, 255, 0)');
+            dCtx.fillStyle = gradient;
+            dCtx.beginPath();
+            dCtx.arc(exitX, exitY, 18, 0, 2 * Math.PI);
+            dCtx.fill();
+
+            dCtx.beginPath();
+            dCtx.arc(exitX, exitY, 5, 0, 2 * Math.PI);
+            dCtx.fillStyle = '#ffffff';
+            dCtx.fill();
+            dCtx.strokeStyle = '#1a5276';
+            dCtx.lineWidth = 2;
+            dCtx.stroke();
+
+            dCtx.strokeStyle = 'rgba(26, 82, 118, 0.3)';
+            dCtx.lineWidth = 1;
+            dCtx.setLineDash([3, 4]);
+            dCtx.beginPath();
+            dCtx.arc(exitX, exitY, 22, 0, 2 * Math.PI);
+            dCtx.stroke();
+            dCtx.setLineDash([]);
+
+            dCtx.fillStyle = 'rgba(26, 82, 118, 0.6)';
+            dCtx.font = '10px sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.fillText('↕ Drag', exitX, exitY - 30);
+            dCtx.fillText('↔ Drag', exitX + 35, exitY + 5);
+
+            const labelXPos = 480 + spectrumSpread * 0.6 + originOffsetX * 0.3;
+            dCtx.fillStyle = '#1a3a5a';
+            dCtx.font = 'bold 14px sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.fillText('VIBGYOR', labelXPos, 265 + originOffsetY * 0.2);
+
+            dCtx.fillStyle = '#1a5276';
+            dCtx.font = '12px sans-serif';
+            dCtx.textAlign = 'left';
+            dCtx.fillText('▲ Incident Ray', 30, 230 + originOffsetY * 0.2);
+            dCtx.fillText('▼ Emergent Spectrum', 530 + spectrumSpread * 0.5 + originOffsetX * 0.2, 295 + originOffsetY * 0.2);
+
+            dCtx.fillStyle = '#2a4a6a';
+            dCtx.font = '12px sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.fillText('Angle of Incidence', 160, 70 + originOffsetY * 0.2);
+            dCtx.fillText('Refraction inside Prism', 330, 40);
+            dCtx.fillText('Emergent Spectrum', 570 + spectrumSpread * 0.5 + originOffsetX * 0.2, 30);
+
+            dCtx.setLineDash([4, 4]);
+            dCtx.strokeStyle = '#3a5a7a';
+            dCtx.lineWidth = 1.2;
+            dCtx.beginPath();
+            dCtx.moveTo(entryX, 80);
+            dCtx.lineTo(entryX, 210);
+            dCtx.stroke();
+            dCtx.setLineDash([]);
+
+            dCtx.fillStyle = '#3a5a7a';
+            dCtx.font = '11px sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.fillText('Normal', 240, 70);
+
+            dCtx.fillStyle = 'rgba(26, 82, 118, 0.5)';
+            dCtx.font = '10px sans-serif';
+            dCtx.textAlign = 'right';
+            dCtx.fillText('Origin: (' + Math.round(exitX) + ', ' + Math.round(exitY) + ')', 680, 20);
+        }
+
+        function getMousePos(e) {
+            const rect = dCanvas.getBoundingClientRect();
+            const scaleX = dCanvas.width / rect.width;
+            const scaleY = dCanvas.height / rect.height;
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        function onDragStart(e) {
+            e.preventDefault();
+            const pos = getMousePos(e);
+            if (pos.x > 350) {
+                isDragging = true;
+                dragStartX = pos.x - originOffsetX;
+                dragStartY = pos.y - originOffsetY;
+                dCanvas.style.cursor = 'grabbing';
+            }
+        }
+
+        function onDragMove(e) {
+            e.preventDefault();
+            if (!isDragging) return;
+            const pos = getMousePos(e);
+            
+            let newOffsetX = pos.x - dragStartX;
+            let newOffsetY = pos.y - dragStartY;
+            
+            newOffsetX = Math.max(minOffsetX, Math.min(maxOffsetX, newOffsetX));
+            newOffsetY = Math.max(minOffsetY, Math.min(maxOffsetY, newOffsetY));
+            
+            originOffsetX = newOffsetX;
+            originOffsetY = newOffsetY;
+            
+            spectrumSpread = (originOffsetX / maxOffsetX) * 80;
+            spectrumSpread = Math.max(minSpread, Math.min(maxSpread, spectrumSpread));
+            
+            drawDispersionDiagram();
+        }
+
+        function onDragEnd(e) {
+            if (isDragging) {
+                isDragging = false;
+                dCanvas.style.cursor = 'grab';
+            }
+        }
+
+        dCanvas.addEventListener('mousedown', onDragStart);
+        window.addEventListener('mousemove', onDragMove);
+        window.addEventListener('mouseup', onDragEnd);
+
+        dCanvas.addEventListener('touchstart', onDragStart, { passive: false });
+        window.addEventListener('touchmove', onDragMove, { passive: false });
+        window.addEventListener('touchend', onDragEnd);
+
+        drawDispersionDiagram();
+        window.addEventListener('resize', drawDispersionDiagram);
+
+        // ----- QUESTIONS & ANSWERS (CDC Nepal) with Show Answer in Sidebar -----
+        const questions = {
+            1: {
+                question: "What is dispersion of light? / प्रकाशको विच्छेदन भनेको के हो?",
+                answer: "Dispersion is the splitting of white light into seven colours (VIBGYOR) when it passes through a prism. / सेतो प्रकाश प्रिज्मबाट जाँदा सात रङमा विभाजन हुनु नै विच्छेदन हो।"
+            },
+            2: {
+                question: "Define prism. / प्रिज्मको परिभाषा दिनुहोस्।",
+                answer: "A prism is a transparent optical element with flat, polished surfaces that refract light. / प्रिज्म एउटा पारदर्शी काँचबाट बनेको वस्तु हो जसले प्रकाश आवर्तित गर्छ र सातवटा रङ छुट्टिन्छन् ।।"
+            },
+            3: {
+                question: "What is spectrum? / वर्णक्रम भनेको के हो?",
+                answer: "The band of seven colours obtained after dispersion is called spectrum. / विच्छेदन पछि प्राप्त सात रङको समूहलाई वर्णक्रम भनिन्छ।"
+            },
+            4: {
+                question: "List the primary and secondary colours. / प्राथमिक र मिश्रित रङहरूको सूची दिनुहोस्।",
+                answer: "Primary: Red, Green, Blue. Secondary: Cyan, Magenta, Yellow. / प्राथमिक: रातो, पहेलो, नीलो। मिश्रित: हरियो, सुन्तला, बैजनी।"
+            },
+            5: {
+                question: "Why does dispersion occur? / प्रकाशको विच्छेदन किन हुन्छ?",
+                answer: "Different colours have different wavelengths and bend at different angles when passing through a prism. / कुनै माध्यममा प्रकाशका विभिन्न रङहरूको गति फरक फरक हुन्छ वा फरक रङका तरङ्गहरूको तरङ्ग लम्बाइ फरक फरक हुन्छ, जसले गर्दा प्रकाश विच्छेदन हुन्छ।"
+            },
+            6: {
+                question: "How is a rainbow formed? / इन्द्रेणी कसरी बन्छ?",
+                answer: "Rainbow forms due to dispersion, refraction, and reflection of sunlight in water droplets. / सूर्यको प्रकाश पानीका थोपाहरूमा आवर्तित,विच्छेदन र परावर्तित भई इन्द्रेणी बन्छ।"
+            },
+            7: {
+                question: "What is the correct order of colours in spectrum? / विच्छेदनपछि वर्णक्रममा रङहरूको सही क्रम के हो?",
+                answer: "VIBGYOR: Violet, Indigo, Blue, Green, Yellow, Orange, Red. / बैजनी (सबैभन्दा कम तरङ्ग लम्बाइ र कम गति), नीर, नीलो, हरियो, पहेलो, सुन्तला, रातो (सबैभन्दा बढी तरङ्ग लम्बाइ र बढी गति)।"
+            },
+            8: {
+                question: "How can white light be obtained again after dispersion? / विच्छेदन पछि सेतो प्रकाश कसरी पुनः प्राप्त गर्न सकिन्छ?",
+                answer: "By using a second prism inverted or a convex lens to recombine the colours. / दोस्रो उल्टो प्रिज्म वा उत्तल लेन्सले रङहरू पुनः संयोजन गरी सेतो प्रकाश बनाउँछ।"
+            },
+            9: {
+                question: "Define refractive index. / रिफ्र्याक्टिभ इन्डेक्स भनेको के हो?",
+                answer: "The ratio of speed of light in vacuum to the speed of light in a medium. / भ्याकुम वा शुन्य माध्यममा प्रकाशको गति र माध्यममा प्रकाशको गतिको अनुपात रिफ्र्याक्टिभ इन्डेक्स हो ।।"
+            },
+            10: {
+                question: "What is the angle of incidence? / आपतित कोण भनेको के हो?",
+                answer: "The angle between the incident ray and the normal to the surface. / आपतित किरण र नर्मल बीचको कोण आपतित कोण हो ।।"
+            },
+            11: {
+                question: "What is the angle of refraction? / आवर्तित कोण भनेको के हो?",
+                answer: "The angle between the refracted ray and the normal. / आवर्तित किरण र नर्मल बीचको कोण आवर्तित कोण हो ।"
+            },
+            12: {
+                question: "State Snell's law. / स्नेलको नियम लेख्नुहोस्।",
+                answer: "n₁ sin i = n₂ sin r, where i and r are angles of incidence and refraction. / n₁ sin i = n₂ sin r (आपतन कोण i र अपवर्तन कोण r)।"
+            },
+            13: {
+                question: "What is total internal reflection? / पूर्ण आन्तरिक परावर्तन भनेको के हो?",
+                answer: "When light travels from denser to rarer medium and angle of incidence exceeds critical angle, it reflects completely. / पूर्ण आन्तरिक परावर्तन प्रकाशको एक यस्तो विशिष्ट अवस्था हो जहाँ प्रकाशको किरण सघन माध्यमबाट विरल माध्यममा प्रवेश गर्ने प्रयास गर्दा, आपतित कोण चरम कोण (Critical Angle) भन्दा ठूलो हुनुका कारण आवर्तन नभई सम्पूर्ण प्रकाश सघन माध्यममै शतप्रतिशत परावर्तन भई फर्कन्छ। यसलाई पूर्ण आन्तरिक परावर्तन भनिन्छ । "
+            },
+            14: {
+                question: "What is the critical angle? / चरम कोण भनेको के हो?",
+                answer: "The angle of incidence in denser medium for which angle of refraction is 90°. / प्रकाशको किरण सघन माध्यम (Denser Medium) बाट विरल माध्यम (Rarer Medium) मा जाँदा, आवर्तित कोण (Angle of Refraction) को मान ठीक ९० डिग्री हुदाको बेलाको आपतित कोण (Angle of Incidence) कोणको मानलाई चरम कोण भनिन्छ।"
+            },
+            15: {
+                question: "Write the uses of prism. / प्रिज्मका प्रयोगहरू लेख्नुहोस्।",
+                answer: "Used in spectrometers, periscopes, binoculars, and to split light. / स्पेक्ट्रोमिटर, पेरिस्कोप, दूरबीन र प्रकाश विच्छेदन गर्न प्रयोग गरिन्छ।"
+            }
+        };
+
+        // Sidebar elements
+        const sqEmpty = document.getElementById('sqEmpty');
+        const sqContent = document.getElementById('sqContent');
+        const sqNumber = document.getElementById('sqNumber');
+        const sqQuestion = document.getElementById('sqQuestion');
+        const sqAnswer = document.getElementById('sqAnswer');
+        const sqShowBtn = document.getElementById('sqShowBtn');
+
+        // Show question in sidebar when number button is clicked
+        document.querySelectorAll('.num-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const q = this.dataset.q;
+                if (questions[q]) {
+                    // Highlight active button
+                    document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active-q'));
+                    this.classList.add('active-q');
+                    
+                    sqEmpty.style.display = 'none';
+                    sqContent.style.display = 'block';
+                    sqNumber.textContent = 'Question ' + q;
+                    sqQuestion.textContent = questions[q].question;
+                    sqAnswer.textContent = questions[q].answer;
+                    sqAnswer.classList.remove('show');
+                    sqShowBtn.textContent = '📖 Show Answer';
+                }
+            });
+        });
+
+        // Show/Hide Answer in sidebar
+        sqShowBtn.addEventListener('click', function() {
+            if (sqAnswer.classList.contains('show')) {
+                sqAnswer.classList.remove('show');
+                this.textContent = '📖 Show Answer';
+            } else {
+                sqAnswer.classList.add('show');
+                this.textContent = '🙈 Hide Answer';
+            }
+        });
+
+        // Brief Information button
+        document.getElementById('briefInfoBtn').addEventListener('click', function() {
+            document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active-q'));
+            sqEmpty.style.display = 'none';
+            sqContent.style.display = 'block';
+            sqNumber.textContent = '📖 Brief Information';
+            sqQuestion.textContent = 'Dispersion of Light';
+            sqAnswer.innerHTML = 'Dispersion of light is the phenomenon of splitting white light into its constituent seven colours (VIBGYOR) when it passes through a prism. This happens because different colours have different wavelengths and refract at different angles.<br><br>सेतो प्रकाश प्रिज्मबाट जाँदा सात रङमा विभाजन हुनुलाई प्रकाशको विच्छेदन भनिन्छ। माध्यममा  विभिन्न रङ प्रकाशको गति वा तरङ्ग लम्बाइ फरक फरक हुने भएकोले  प्रकाशको विच्छेदन हुन्छ।';
+            sqAnswer.classList.remove('show');
+            sqShowBtn.textContent = '📖 Show Answer';
+        });
+
+        // Terminologies button
+        document.getElementById('terminologyBtn').addEventListener('click', function() {
+            document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active-q'));
+            sqEmpty.style.display = 'none';
+            sqContent.style.display = 'block';
+            sqNumber.textContent = '📖 Key Terminologies';
+            sqQuestion.textContent = 'Important terms related to Dispersion of Light';
+            sqAnswer.innerHTML = '🔹 <strong>Dispersion</strong> – splitting of light into colours.<br>🔹 <strong>Prism</strong> – transparent object that refracts light.<br>🔹 <strong>Spectrum</strong> – band of seven colours.<br>🔹 <strong>Refraction</strong> – bending of light.<br>🔹 <strong>VIBGYOR</strong> – order of colours in spectrum.';
+            sqAnswer.classList.remove('show');
+            sqShowBtn.textContent = '📖 Show Answer';
+        });
+
+        // ----- SIMULATION BUTTON -----
+        document.getElementById('simulationBtn').addEventListener('click', function() {
+            const simHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Simulation: Prism Dispersion</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            touch-action: none;
+        }
+        canvas {
+            display: block;
+            cursor: crosshair;
+            background: black;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        .footer-glass {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        input[type=range] {
+            accent-color: #60a5fa;
+            height: 4px;
+            cursor: pointer;
+        }
+        .setup-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.4rem 0.75rem;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            border-radius: 6px;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.05);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .setup-btn-active {
+            background: rgba(37, 99, 235, 0.25);
+            color: #60a5fa;
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+        .setup-btn-inactive {
+            background: rgba(30, 41, 59, 0.6);
+            color: #64748b;
+        }
+        .trigger-btn {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+            border: none;
+        }
+        .trigger-btn:hover {
+            background: #1d4ed8;
+            transform: scale(1.02);
+        }
+        .trigger-btn:active {
+            transform: scale(0.95);
+        }
+        .label-caps {
+            font-size: 9px;
+            font-weight: 800;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+<div class="fixed top-0 left-0 w-full glass-panel z-20 px-4 py-2 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+    <div class="flex items-center gap-3 shrink-0">
+        <div class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
+        <h1 class="text-[10px] font-black tracking-tighter text-slate-200" id="ui-title">OPTICS LAB</h1>
+    </div>
+    <div class="flex items-center gap-4 grow justify-center">
+        <div class="flex items-center bg-slate-900/80 p-1 rounded-lg gap-1 border border-slate-800">
+            <button id="togglePrism" class="setup-btn setup-btn-active"><span id="btn-prism-text">Prism</span></button>
+            <button id="toggleEmitter" class="setup-btn setup-btn-active"><span id="btn-emitter-text">Emitter</span></button>
+            <div class="w-[1px] h-4 bg-slate-700 mx-1"></div>
+            <button id="triggerAnimation" class="setup-btn trigger-btn"><span id="btn-light-text">Put light on prism</span></button>
+        </div>
+        <div class="flex flex-col w-20">
+            <div class="flex justify-between"><span class="label-caps" id="label-incidence">Incidence</span><span id="angleVal" class="text-[9px] text-blue-400 font-bold">-19°</span></div>
+            <input type="range" id="angleSlider" min="-35" max="35" value="-19">
+        </div>
+        <div class="flex flex-col w-20">
+            <div class="flex justify-between"><span class="label-caps" id="label-refractive">Index</span><span id="nVal" class="text-[9px] text-blue-400 font-bold">1.52</span></div>
+            <input type="range" id="nSlider" min="1.3" max="1.9" step="0.01" value="1.52">
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+            <div class="flex bg-slate-800 rounded p-1 gap-1">
+                <button id="lang-en" class="text-[9px] px-2 py-0.5 rounded bg-blue-600 text-white font-bold">EN</button>
+                <button id="lang-ne" class="text-[9px] px-2 py-0.5 rounded text-slate-400 font-bold">ने</button>
+            </div>
+            <button id="resetBtn" class="text-[9px] px-2 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded font-bold uppercase">Reset</button>
+        </div>
+    </div>
+</div>
+<div id="explanation-box" class="fixed top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl z-10 opacity-0 pointer-events-none transition-all duration-500">
+    <div class="bg-blue-950/60 backdrop-blur-md border border-blue-500/30 rounded-xl p-3 text-center"><p id="theory-text" class="text-xs leading-relaxed text-blue-100"></p></div>
+</div>
+<div id="definition-box" class="fixed bottom-16 left-1/2 -translate-x-1/2 w-[90%] max-w-xl z-10 opacity-0 pointer-events-none transition-all duration-500">
+    <div class="bg-slate-900/90 backdrop-blur-md border border-slate-700/50 rounded-xl p-4 text-center">
+        <h3 id="def-title" class="text-[10px] font-black uppercase text-blue-400 mb-1"></h3>
+        <p id="def-text" class="text-xs text-slate-200 italic mb-2"></p>
+        <p id="event-text" class="text-[10px] text-slate-400 font-bold"></p>
+    </div>
+</div>
+<div id="label-source-text" class="fixed pointer-events-none text-[9px] font-bold uppercase text-slate-500">Emitter</div>
+<div id="label-prism-text" class="fixed pointer-events-none text-[9px] font-bold uppercase text-slate-500">Prism</div>
+<div id="label-screen-text" class="fixed pointer-events-none text-[9px] font-bold uppercase text-slate-500">Screen</div>
+<div class="fixed bottom-0 left-0 w-full footer-glass py-2 px-6 flex justify-between items-center z-20">
+    <p class="text-[9px] text-slate-500 uppercase tracking-widest">Physics Simulation</p>
+    <p class="text-[9px] text-slate-400 font-medium">Designed by <span class="text-blue-500 font-bold">Govind Bahadur Dhami</span> • Janata Secondary School</p>
+</div>
+<canvas id="canvas"></canvas>
+<script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const angleSlider = document.getElementById('angleSlider');
+    const nSlider = document.getElementById('nSlider');
+    const resetBtn = document.getElementById('resetBtn');
+    const triggerAnimation = document.getElementById('triggerAnimation');
+    const togglePrism = document.getElementById('togglePrism');
+    const toggleEmitter = document.getElementById('toggleEmitter');
+    const translations = {
+        en: {
+            title: "OPTICS LAB",
+            incidence: "Incidence",
+            refractive: "Index",
+            emitter: "Emitter",
+            prism: "Prism",
+            screen: "Screen",
+            btnLight: "Put light on prism",
+            colors: ["Red", "Orange", "Yellow", "Green", "Blue", "Indigo", "Violet"],
+            theory: "Red light travels faster in glass and bends less. Violet light travels slower and bends more, causing the white light to split.",
+            defTitle: "Dispersion of Light",
+            defBody: "The process of splitting white light into seven colors through a prism.",
+            eventBody: "Natural Event: Rainbow formation."
+        },
+        ne: {
+            title: "अप्टिकस् प्रयोगशाला",
+            incidence: "आवर्तित कोण",
+            refractive: " रिफ्र्याक्टिभ इन्डेक्स",
+            emitter: "प्रकाशको स्रोत",
+            prism: "प्रिज्म",
+            screen: "पर्दा",
+            btnLight: "प्रकाश पार्नुहोस्",
+            colors: ["रातो", "सुन्तला", "पहेंलो", "हरियो", "निलो", "पानी", "बैजनी"],
+            theory: "रातो प्रकाशको गति बढी हुन्छ, त्यसैले यो कम बाङ्गिन्छ। बैजनी प्रकाशको गति कम हुने हुनाले यो सबैभन्दा बढी बाङ्गिन्छ।",
+            defTitle: "प्रकाशको विच्छेदन",
+            defBody: "सेतो प्रकाश प्रिज्मबाट जाँदा सात रङ्गमा छुट्टिने प्रक्रियालाई विच्छेदन भनिन्छ।",
+            eventBody: "प्राकृतिक घटना: इन्द्रेणी।"
+        }
+    };
+    let currentLang = 'en';
+    let angle = -19;
+    let baseN = 1.52;
+    let beamProgress = 0;
+    let lightActive = false;
+    let prismVisible = true;
+    let emitterVisible = true;
+    const wavelengths = [
+        { color: '#ff0000', dN: -0.03 },
+        { color: '#ff8c00', dN: -0.01 },
+        { color: '#ffff00', dN: 0.00 },
+        { color: '#00ff00', dN: 0.015 },
+        { color: '#00bfff', dN: 0.035 },
+        { color: '#4b0082', dN: 0.055 },
+        { color: '#8b00ff', dN: 0.08 }
+    ];
+    let prism = { x: 0, y: 0, size: 360 };
+    let screen = { x: 0, y: 0, w: 15, h: 600 };
+    let source = { x: 80, y: 0 };
+    function setLanguage(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+        document.getElementById('ui-title').innerText = t.title;
+        document.getElementById('label-incidence').innerText = t.incidence;
+        document.getElementById('label-refractive').innerText = t.refractive;
+        document.getElementById('label-source-text').innerText = t.emitter;
+        document.getElementById('label-prism-text').innerText = t.prism;
+        document.getElementById('label-screen-text').innerText = t.screen;
+        document.getElementById('btn-prism-text').innerText = t.prism;
+        document.getElementById('btn-emitter-text').innerText = t.emitter;
+        document.getElementById('btn-light-text').innerText = t.btnLight;
+        document.getElementById('theory-text').innerText = t.theory;
+        document.getElementById('def-title').innerText = t.defTitle;
+        document.getElementById('def-text').innerText = t.defBody;
+        document.getElementById('event-text').innerText = t.eventBody;
+        document.getElementById('lang-en').className = \`text-[9px] px-2 py-0.5 rounded font-bold \${lang === 'en' ? 'bg-blue-600 text-white' : 'text-slate-400'}\`;
+        document.getElementById('lang-ne').className = \`text-[9px] px-2 py-0.5 rounded font-bold \${lang === 'ne' ? 'bg-blue-600 text-white' : 'text-slate-400'}\`;
+    }
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        prism.x = canvas.width * 0.45;
+        prism.y = canvas.height * 0.52;
+        source.y = prism.y - 10;
+        screen.x = canvas.width - 120;
+        screen.y = prism.y - screen.h / 2;
+        updateLabels();
+    }
+    function updateLabels() {
+        document.getElementById('label-source-text').style.left = \`\${source.x - 20}px\`;
+        document.getElementById('label-source-text').style.top = \`\${source.y + 40}px\`;
+        document.getElementById('label-prism-text').style.left = \`\${prism.x - 20}px\`;
+        document.getElementById('label-prism-text').style.top = \`\${prism.y + 180}px\`;
+        document.getElementById('label-screen-text').style.left = \`\${screen.x - 20}px\`;
+        document.getElementById('label-screen-text').style.top = \`\${screen.y - 20}px\`;
+    }
+    function getPrismPoints() {
+        const h = (Math.sqrt(3) / 2) * prism.size;
+        return [
+            { x: prism.x, y: prism.y - (2/3)*h },
+            { x: prism.x - prism.size/2, y: prism.y + (1/3)*h },
+            { x: prism.x + prism.size/2, y: prism.y + (1/3)*h }
+        ];
+    }
+    function lineIntersect(p1, p2, p3, p4) {
+        const den = (p4.y - p3.y) * (p2.x - p1.x) - (p4.x - p3.x) * (p2.y - p1.y);
+        if (den === 0) return null;
+        const ua = ((p4.x - p3.x) * (p1.y - p3.y) - (p4.y - p3.y) * (p1.x - p3.x)) / den;
+        const ub = ((p4.x - p1.x) * (p1.y - p3.y) - (p4.y - p1.y) * (p1.x - p3.x)) / den;
+        return (ua >= 0 && ua <= 1 && ub >= 0 && ub <= 1) ? { x: p1.x + ua * (p2.x - p1.x), y: p1.y + ua * (p2.y - p1.y) } : null;
+    }
+    function refract(vec, normal, n1, n2) {
+        const dot = vec.x * normal.x + vec.y * normal.y;
+        let cosI = -dot;
+        let n = normal;
+        if (cosI < 0) { cosI = -cosI; n = { x: -normal.x, y: -normal.y }; }
+        const eta = n1 / n2;
+        const k = 1 - eta * eta * (1 - cosI * cosI);
+        if (k < 0) return null;
+        return { x: eta * vec.x + (eta * cosI - Math.sqrt(k)) * n.x, y: eta * vec.y + (eta * cosI - Math.sqrt(k)) * n.y };
+    }
+    function draw() {
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const pts = getPrismPoints();
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(screen.x, screen.y, screen.w, screen.h);
+        if (prismVisible) {
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            ctx.lineTo(pts[1].x, pts[1].y);
+            ctx.lineTo(pts[2].x, pts[2].y);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.stroke();
+        }
+        if (emitterVisible) {
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(source.x - 40, source.y - 15, 40, 30);
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(source.x - 5, source.y - 8, 10, 16);
+        }
+        if (lightActive && prismVisible && emitterVisible) {
+            const rad = (angle * Math.PI) / 180;
+            const dir = { x: Math.cos(rad), y: Math.sin(rad) };
+            const pFar = { x: source.x + dir.x * 4000, y: source.y + dir.y * 4000 };
+            const hit1 = lineIntersect(source, pFar, pts[0], pts[1]);
+            if (hit1) {
+                ctx.beginPath();
+                ctx.moveTo(source.x, source.y);
+                const lp = Math.min(1, beamProgress);
+                ctx.lineTo(source.x + (hit1.x - source.x) * lp, source.y + (hit1.y - source.y) * lp);
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                if (beamProgress > 1) {
+                    const norm1 = { x: -(pts[1].y - pts[0].y), y: pts[1].x - pts[0].x };
+                    const m1 = Math.sqrt(norm1.x**2 + norm1.y**2);
+                    norm1.x /= m1; norm1.y /= m1;
+                    wavelengths.forEach((wl, idx) => {
+                        const n = baseN + wl.dN;
+                        const refr1 = refract(dir, norm1, 1.0, n);
+                        if (refr1) {
+                            const pFar2 = { x: hit1.x + refr1.x * 2000, y: hit1.y + refr1.y * 2000 };
+                            const hit2 = lineIntersect(hit1, pFar2, pts[0], pts[2]);
+                            if (hit2) {
+                                ctx.beginPath();
+                                ctx.moveTo(hit1.x, hit1.y);
+                                const lp2 = Math.min(1, beamProgress - 1);
+                                ctx.lineTo(hit1.x + (hit2.x - hit1.x) * lp2, hit1.y + (hit2.y - hit1.y) * lp2);
+                                ctx.strokeStyle = wl.color;
+                                ctx.lineWidth = 1;
+                                ctx.stroke();
+                                if (beamProgress > 2) {
+                                    const norm2 = { x: (pts[2].y - pts[0].y), y: -(pts[2].x - pts[0].x) };
+                                    const m2 = Math.sqrt(norm2.x**2 + norm2.y**2);
+                                    norm2.x /= m2; norm2.y /= m2;
+                                    const refr2 = refract(refr1, norm2, n, 1.0);
+                                    if (refr2) {
+                                        const hitS = { x: screen.x, y: hit2.y + (screen.x - hit2.x) * (refr2.y / refr2.x) };
+                                        ctx.beginPath();
+                                        ctx.moveTo(hit2.x, hit2.y);
+                                        const lp3 = Math.min(1, beamProgress - 2);
+                                        ctx.lineTo(hit2.x + (hitS.x - hit2.x) * lp3, hit2.y + (hitS.y - hit2.y) * lp3);
+                                        ctx.strokeStyle = wl.color;
+                                        ctx.lineWidth = 2;
+                                        ctx.stroke();
+                                        if (beamProgress >= 2.9) {
+                                            document.getElementById('explanation-box').style.opacity = "1";
+                                            document.getElementById('definition-box').style.opacity = "1";
+                                            ctx.fillStyle = wl.color;
+                                            ctx.shadowBlur = 15;
+                                            ctx.shadowColor = wl.color;
+                                            ctx.fillRect(screen.x - 2, hitS.y - 12, screen.w + 6, 24);
+                                            ctx.shadowBlur = 0;
+                                            ctx.fillStyle = '#cbd5e1';
+                                            ctx.font = 'bold 10px sans-serif';
+                                            ctx.textAlign = 'left';
+                                            const colorName = translations[currentLang].colors[idx];
+                                            ctx.fillText(colorName, screen.x + 30, hitS.y + 4);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+        }
+    }
+    function animate() {
+        if (lightActive) {
+            beamProgress += 0.03;
+            if (beamProgress > 3) beamProgress = 3;
+        }
+        draw();
+        requestAnimationFrame(animate);
+    }
+    triggerAnimation.onclick = () => {
+        if (!prismVisible || !emitterVisible) return;
+        lightActive = true;
+        beamProgress = 0;
+    };
+    togglePrism.onclick = () => {
+        prismVisible = !prismVisible;
+        togglePrism.className = \`setup-btn \${prismVisible ? 'setup-btn-active' : 'setup-btn-inactive'}\`;
+        if (!prismVisible) lightActive = false;
+    };
+    toggleEmitter.onclick = () => {
+        emitterVisible = !emitterVisible;
+        toggleEmitter.className = \`setup-btn \${emitterVisible ? 'setup-btn-active' : 'setup-btn-inactive'}\`;
+        if (!emitterVisible) lightActive = false;
+    };
+    angleSlider.oninput = (e) => {
+        angle = parseInt(e.target.value);
+        document.getElementById('angleVal').innerText = \`\${angle}°\`;
+        if (lightActive) beamProgress = 0;
+    };
+    nSlider.oninput = (e) => {
+        baseN = parseFloat(e.target.value);
+        document.getElementById('nVal').innerText = baseN.toFixed(2);
+        if (lightActive) beamProgress = 0;
+    };
+    resetBtn.onclick = () => {
+        angle = -19; baseN = 1.52; lightActive = false; beamProgress = 0;
+        angleSlider.value = -19; nSlider.value = 1.52;
+        document.getElementById('angleVal').innerText = "-19°";
+        document.getElementById('nVal').innerText = "1.52";
+        document.getElementById('explanation-box').style.opacity = "0";
+        document.getElementById('definition-box').style.opacity = "0";
+    };
+    document.getElementById('lang-en').onclick = () => setLanguage('en');
+    document.getElementById('lang-ne').onclick = () => setLanguage('ne');
+    window.onload = () => {
+        resize();
+        setLanguage('en');
+        draw();
+        animate();
+    };
+    window.onresize = () => {
+        resize();
+        draw();
+    };
+<\/script>
+</body>
+</html>`;
+
+            const win = window.open('', '_blank', 'width=1200,height=800');
+            if (win) {
+                win.document.write(simHTML);
+                win.document.close();
+            } else {
+                alert('Please allow popups to open the simulation.');
+            }
+        });
+
+    })();
+</script>
+</body>
+</html>
